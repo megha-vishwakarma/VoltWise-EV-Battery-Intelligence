@@ -58,3 +58,10 @@ static/
 requirements.txt
 .env.example
 ```
+
+
+## Demonstratation
+
+
+https://github.com/user-attachments/assets/ada16c26-9422-465c-a99d-88678d2750a7
+
