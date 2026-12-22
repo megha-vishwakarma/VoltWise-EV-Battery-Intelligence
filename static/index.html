@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VoltWise — EV Battery Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="bolt">ϟ</span> VOLTWISE</div><div class="topnote">EV BATTERY INTELLIGENCE & CHARGING OPTIMISATION</div><span class="live"><i></i> SYSTEM READY</span></header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">SMARTER RANGE. HEALTHIER BATTERIES.</p><h1>Know your battery.<br><em>Own your journey.</em></h1>
+    <p class="sub">Turn battery telemetry into practical health insights and route-aware charging decisions.</p></div>
+    <div class="hero-stat"><span class="stat-icon">⌁</span><div><strong>Battery intelligence</strong><small>SOH estimation · energy forecast · charging guidance</small></div></div>
+  </section>
+  <section class="metrics">
+    <article class="metric"><span>ESTIMATED BATTERY SOH</span><strong id="metricSoh">—<small>%</small></strong><small>Run battery analysis to calculate</small></article>
+    <article class="metric"><span>ESTIMATED AVAILABLE RANGE</span><strong id="metricRange">—<small> km</small></strong><small>Based on entered capacity and SOC</small></article>
+    <article class="metric"><span>ENERGY TO ADD</span><strong id="metricEnergy">—<small> kWh</small></strong><small>To cover your daily distance estimate</small></article>
+  </section>
+  <div class="section-head"><div><p class="eyebrow">01 / BATTERY DIAGNOSTICS</p><h2>Battery health analysis</h2></div><p>Enter your latest vehicle readings</p></div>
+  <section class="panel battery-panel">
+    <form id="batteryForm">
+      <label>Battery temperature <span>°C</span><input name="temperature_c" type="number" value="31" step=".1" required></label>
+      <label>Pack voltage <span>V</span><input name="voltage_v" type="number" value="360" step=".1" required></label>
+      <label>Charging / usage cycles<input name="cycle_count" type="number" value="420" min="0" required></label>
+      <label>Current capacity <span>kWh</span><input name="current_capacity_kwh" type="number" value="48" step=".1" required></label>
+      <label>Original capacity <span>kWh</span><input name="original_capacity_kwh" type="number" value="52" step=".1" required></label>
+      <label>State of charge <span>%</span><input name="state_of_charge_pct" type="number" value="65" min="0" max="100" required></label>
+      <label class="wide">Expected daily distance <span>km</span><input name="daily_distance_km" type="number" value="75" required></label>
+      <button class="primary" type="submit">Analyse battery <b>→</b></button>
+    </form>
+    <div id="analysisResult" class="result empty"><div class="result-mark">◈</div><h3>Your battery report</h3><p>Submit telemetry to see estimated SOH, range and recommendations.</p></div>
+  </section>
+  <div class="section-head route-head"><div><p class="eyebrow">02 / ROUTE & CHARGING</p><h2>Find a smarter charging stop</h2></div><p>Plan around your available range</p></div>
+  <section class="panel route-panel">
+    <div class="route-form">
+      <label>Start latitude<input id="startLat" type="number" step="any" value="18.5204"></label>
+      <label>Start longitude<input id="startLon" type="number" step="any" value="73.8567"></label>
+      <label>Destination latitude<input id="endLat" type="number" step="any" value="18.6298"></label>
+      <label>Destination longitude<input id="endLon" type="number" step="any" value="73.7997"></label>
+      <label>Usable driving range <span>km</span><input id="rangeKm" type="number" value="180" min="1"></label>
+      <label>Connector type<select id="connector"><option>CCS</option><option>Type 2</option><option>CHAdeMO</option></select></label>
+      <button id="routeBtn" class="primary" type="button">Plan charging route <b>→</b></button>
+      <button id="nearbyBtn" class="secondary" type="button">Find stations near start</button>
+    </div>
+    <div id="map"></div>
+  </section>
+  <section class="station-section"><div class="section-head"><div><p class="eyebrow">03 / RECOMMENDATIONS</p><h2>Charging network</h2></div><span id="stationSource" class="source-tag">WAITING FOR SEARCH</span></div><div id="stationList" class="station-list"><div class="empty-stations">Charging station results will appear here.</div></div></section>
+  <footer><span>VOLTWISE / PROTOTYPE 1.0</span><span>For research and demonstration · Not a certified battery diagnostic</span></footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/static/app.js"></script>
+</body></html>
